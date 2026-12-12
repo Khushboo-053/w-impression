@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --wimp-navy: #292d6e;
+    --wimp-ink: #17182b;
+    --wimp-blue: #5c88be;
+    --wimp-green: #77a44f;
+    --wimp-amber: #eab636;
+    --wimp-crimson: #cb4d3e;
+    --wimp-burgundy: #7e2839;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Poppins', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-float-slow,
+  .animate-float-reverse {
+    animation: none !important;
+  }
+}
+
+/* 3D Perspective & Depth Utilities */
+.scene-3d {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-3d-hover {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.card-3d-hover:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow:
+    0 22px 45px -15px rgba(23, 24, 43, 0.14),
+    0 8px 18px -6px rgba(41, 45, 110, 0.1);
+}
+
+.spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #292d6e 0% 20%,
+    #5c88be 20% 40%,
+    #77a44f 40% 60%,
+    #eab636 60% 80%,
+    #cb4d3e 80% 100%
+  );
+}
+
+.studio-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(41, 45, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 45, 110, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}

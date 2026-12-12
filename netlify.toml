@@ -1,0 +1,22 @@
+[build]
+  base = "client"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Optional: When the Express backend (server/) is deployed (e.g. Render, Railway, VPS),
+# either set VITE_API_BASE_URL in Netlify Site Settings -> Environment Variables, OR
+# uncomment and replace the target URL below so /api/* proxies seamlessly:
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-backend-api-url.com/api/:splat"
+#   status = 200
+#   force = true
+
+# SPA fallback routing for React Router (/services, /crm, /check-my-orders, /about, /contact)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
